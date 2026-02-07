@@ -1,0 +1,5 @@
+# Source-specific ignores
+__pycache__/
+.venv/
+.python-version
+# (Note: .python-version is sometimes committed, but uv often creates it locally)

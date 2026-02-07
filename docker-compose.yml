@@ -1,0 +1,22 @@
+services:
+  ocr_lighton:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    volumes:
+      - ./inputs:/inputs
+      - ./markdowns:/markdowns
+      - ./knowledge:/knowledge
+      - ./src:/app
+      - /app/.venv
+    environment:
+      - HF_HOME=/app/model_cache
+      - TRANSFORMERS_CACHE=/app/model_cache
+      - MODEL_PATH=/knowledge/models/LightOnOCR
+      - INPUTS_PATH=/inputs
+      - OUTPUT_PATH=/markdowns
+    networks:
+      - local_network
+networks:
+  local_network:
+    external: true
